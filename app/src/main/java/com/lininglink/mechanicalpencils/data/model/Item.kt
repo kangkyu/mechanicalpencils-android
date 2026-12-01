@@ -10,7 +10,6 @@ data class Item(
     val maker: String? = null,
     @SerialName("model_number")
     val modelNumber: String? = null,
-    val influencers: List<String> = emptyList(),
     @SerialName("image_url")
     val imageUrl: String? = null,
     val owned: Boolean = false
@@ -37,7 +36,6 @@ data class ItemDetail(
     val jetpensUrl: String? = null,
     @SerialName("blick_url")
     val blickUrl: String? = null,
-    val influencers: List<ItemInfluencer> = emptyList(),
     @SerialName("image_url")
     val imageUrl: String? = null,
     @SerialName("thumbnail_url")
@@ -54,14 +52,6 @@ data class ItemDetail(
     val createdAt: String? = null,
     @SerialName("updated_at")
     val updatedAt: String? = null
-)
-
-@Serializable
-data class ItemInfluencer(
-    val id: Int,
-    val name: String,
-    val platform: String? = null,
-    val handle: String? = null
 )
 
 @Serializable

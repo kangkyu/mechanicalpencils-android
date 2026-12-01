@@ -18,7 +18,7 @@ object MainTabs
 @Serializable
 object Browse
 
-// Discover tab routes (influencers + groups)
+// Discover tab routes (groups)
 @Serializable
 object Discover
 
@@ -46,13 +46,6 @@ data class ProofUpload(
     val hasProof: Boolean,
     val proofUrl: String?
 )
-
-// Influencer routes
-@Serializable
-object Influencers
-
-@Serializable
-data class InfluencerDetailRoute(val influencerId: Int)
 
 // Profile route
 @Serializable
