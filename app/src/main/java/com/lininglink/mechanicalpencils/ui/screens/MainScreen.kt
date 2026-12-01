@@ -23,7 +23,6 @@ import com.lininglink.mechanicalpencils.ui.navigation.Browse
 import com.lininglink.mechanicalpencils.ui.navigation.Collection
 import com.lininglink.mechanicalpencils.ui.navigation.Discover
 import com.lininglink.mechanicalpencils.ui.navigation.GroupDetail
-import com.lininglink.mechanicalpencils.ui.navigation.InfluencerDetailRoute
 import com.lininglink.mechanicalpencils.ui.navigation.ItemDetail
 import com.lininglink.mechanicalpencils.ui.navigation.ProofUpload
 import com.lininglink.mechanicalpencils.ui.navigation.Settings
@@ -36,9 +35,6 @@ import com.lininglink.mechanicalpencils.ui.screens.collection.ProofUploadScreen
 import com.lininglink.mechanicalpencils.ui.screens.discover.DiscoverScreen
 import com.lininglink.mechanicalpencils.ui.screens.groups.GroupDetailScreen
 import com.lininglink.mechanicalpencils.ui.screens.groups.GroupsViewModel
-import com.lininglink.mechanicalpencils.ui.screens.influencer.InfluencerDetailScreen
-import com.lininglink.mechanicalpencils.ui.screens.influencer.InfluencerDetailViewModel
-import com.lininglink.mechanicalpencils.ui.screens.influencer.InfluencerListViewModel
 import com.lininglink.mechanicalpencils.ui.screens.item.ItemDetailScreen
 import com.lininglink.mechanicalpencils.ui.screens.item.ItemDetailViewModel
 import com.lininglink.mechanicalpencils.ui.screens.profile.UserProfileScreen
@@ -65,7 +61,6 @@ fun MainScreen(
     val browseViewModel: BrowseViewModel = koinViewModel()
     val groupsViewModel: GroupsViewModel = koinViewModel()
     val collectionViewModel: CollectionViewModel = koinViewModel()
-    val influencerListViewModel: InfluencerListViewModel = koinViewModel()
 
     val bottomNavItems = listOf(
         BottomNavItem(
@@ -160,37 +155,16 @@ fun MainScreen(
                     },
                     onUserClick = { userId ->
                         navController.navigate(UserProfile(userId))
-                    },
-                    onInfluencerClick = { influencerId ->
-                        navController.navigate(InfluencerDetailRoute(influencerId))
                     }
                 )
             }
 
-            // Discover Tab (Influencers + Groups)
+            // Discover Tab (Groups)
             composable<Discover> {
                 DiscoverScreen(
-                    influencerListViewModel = influencerListViewModel,
                     groupsViewModel = groupsViewModel,
-                    onInfluencerClick = { influencerId ->
-                        navController.navigate(InfluencerDetailRoute(influencerId))
-                    },
                     onGroupClick = { groupId ->
                         navController.navigate(GroupDetail(groupId))
-                    }
-                )
-            }
-
-            composable<InfluencerDetailRoute> { backStackEntry ->
-                val route: InfluencerDetailRoute = backStackEntry.toRoute()
-                val influencerDetailViewModel: InfluencerDetailViewModel = koinViewModel(
-                    parameters = { parametersOf(route.influencerId) }
-                )
-                InfluencerDetailScreen(
-                    viewModel = influencerDetailViewModel,
-                    onNavigateBack = { navController.popBackStack() },
-                    onItemClick = { itemId ->
-                        navController.navigate(ItemDetail(itemId))
                     }
                 )
             }

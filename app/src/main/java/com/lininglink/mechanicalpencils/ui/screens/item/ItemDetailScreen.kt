@@ -54,8 +54,7 @@ fun ItemDetailScreen(
     viewModel: ItemDetailViewModel,
     onNavigateBack: () -> Unit,
     onOwnershipChanged: (itemId: Int, owned: Boolean) -> Unit = { _, _ -> },
-    onUserClick: (Int) -> Unit = {},
-    onInfluencerClick: (Int) -> Unit = {}
+    onUserClick: (Int) -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val isTogglingOwnership by viewModel.isTogglingOwnership.collectAsState()
@@ -114,8 +113,7 @@ fun ItemDetailScreen(
                         item = (uiState as ItemDetailUiState.Success).item,
                         isTogglingOwnership = isTogglingOwnership,
                         onToggleOwnership = viewModel::toggleOwnership,
-                        onUserClick = onUserClick,
-                        onInfluencerClick = onInfluencerClick
+                        onUserClick = onUserClick
                     )
                 }
             }
@@ -128,8 +126,7 @@ private fun ItemDetailContent(
     item: ItemDetail,
     isTogglingOwnership: Boolean,
     onToggleOwnership: () -> Unit,
-    onUserClick: (Int) -> Unit,
-    onInfluencerClick: (Int) -> Unit
+    onUserClick: (Int) -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -241,27 +238,6 @@ private fun ItemDetailContent(
                     )
                     Text(
                         text = "View",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                }
-            }
-
-            item.influencers.forEach { influencer ->
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable { onInfluencerClick(influencer.id) }
-                        .padding(vertical = 4.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Text(
-                        text = "Influencer",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Text(
-                        text = influencer.name,
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.primary
                     )
