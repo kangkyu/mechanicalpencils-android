@@ -8,7 +8,12 @@ class UserRepository(private val apiService: ApiService) {
     suspend fun getUserProfile(userId: Int): Result<UserProfile> {
         return try {
             val response = apiService.getUserProfile(userId)
-            Result.success(response.user)
+            Result.success(
+                response.user.copy(
+                    items = response.items,
+                    itemsCount = response.totalCount
+                )
+            )
         } catch (e: Exception) {
             Result.failure(e)
         }
