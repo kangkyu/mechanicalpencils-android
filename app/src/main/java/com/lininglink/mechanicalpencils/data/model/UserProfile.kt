@@ -17,7 +17,7 @@ data class UserProfileItem(
     val id: Int,
     val title: String,
     val maker: String? = null,
-    @SerialName("thumbnail_url")
+    @SerialName("image_url")
     val thumbnailUrl: String? = null,
     @SerialName("has_proof")
     val hasProof: Boolean = false,
@@ -27,5 +27,8 @@ data class UserProfileItem(
 
 @Serializable
 data class UserProfileResponse(
-    val user: UserProfile
+    val user: UserProfile,
+    val items: List<UserProfileItem> = emptyList(),
+    @SerialName("total_count")
+    val totalCount: Int = 0
 )
